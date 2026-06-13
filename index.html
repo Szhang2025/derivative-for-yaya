@@ -54,25 +54,34 @@
         .quiz-tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 12px;
             margin-bottom: 24px;
-            border-bottom: 2px solid #e2e8f0;
             padding-bottom: 8px;
         }
         .tab-btn {
-            background: #eef2ff;
+            background: #e2e8f0;
             border: none;
-            padding: 10px 18px;
-            font-size: 0.9rem;
-            font-weight: 600;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 700;
             border-radius: 40px;
             cursor: pointer;
             transition: all 0.2s;
+            color: #1e293b;
         }
         .tab-btn.active {
             background: #1e3a8a;
             color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
+        .tab-btn:hover {
+            background: #cbd5e1;
+            transform: scale(1.02);
+        }
+        .tab-btn.active:hover {
+            background: #2563eb;
+        }
+
         .quiz-panel {
             display: none;
             background: white;
@@ -81,6 +90,7 @@
             box-shadow: 0 12px 30px rgba(0,0,0,0.08);
         }
         .quiz-panel.active-panel { display: block; }
+        
         .question {
             background: #f8fafc;
             border-radius: 24px;
@@ -99,10 +109,15 @@
             background: white;
             border: 1px solid #cbd5e1;
             border-radius: 60px;
-            padding: 6px 16px;
+            padding: 8px 18px;
             cursor: pointer;
             font-family: monospace;
             font-size: 0.9rem;
+            transition: all 0.15s;
+        }
+        .option:hover {
+            background: #eef2ff;
+            border-color: #3b82f6;
         }
         .option.selected {
             background: #2563eb;
@@ -112,47 +127,69 @@
         .feedback {
             margin-top: 10px;
             font-size: 0.85rem;
-            padding: 4px 12px;
+            padding: 6px 14px;
             border-radius: 20px;
             display: inline-block;
         }
-        .feedback.correct { background: #dcfce7; color: #15803d; }
-        .feedback.wrong { background: #fee2e2; color: #b91c1c; }
+        .feedback.correct { background: #dcfce7; color: #15803d; font-weight: 500; }
+        .feedback.wrong { background: #fee2e2; color: #b91c1c; font-weight: 500; }
         .score-area {
             font-size: 1.2rem;
             font-weight: bold;
             text-align: right;
             margin-bottom: 20px;
             background: #eef2ff;
-            padding: 8px 20px;
+            padding: 10px 24px;
             border-radius: 50px;
             display: inline-block;
         }
         .submit-area {
-            margin-top: 20px;
+            margin-top: 24px;
             display: flex;
-            gap: 16px;
+            gap: 20px;
             justify-content: space-between;
             flex-wrap: wrap;
         }
-        button {
-            background: #0f172a;
+        .check-btn {
+            background: #10b981;
             color: white;
             border: none;
-            padding: 10px 22px;
+            padding: 12px 28px;
             border-radius: 40px;
             font-weight: bold;
+            font-size: 1rem;
             cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-        button:hover { background: #1e293b; }
-        .reset-btn { background: #475569; }
+        .check-btn:hover {
+            background: #059669;
+            transform: scale(1.02);
+        }
+        .reset-btn {
+            background: #f59e0b;
+            color: #1e293b;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .reset-btn:hover {
+            background: #d97706;
+            transform: scale(1.02);
+        }
         footer { text-align: center; margin-top: 40px; font-size: 0.8rem; color: #4b5563; }
         .note {
             background: #eef2ff;
             border-radius: 20px;
-            padding: 10px 20px;
+            padding: 12px 24px;
             margin-bottom: 20px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            border-left: 5px solid #1e3a8a;
         }
     </style>
 </head>
@@ -178,10 +215,10 @@
     </div>
 
     <div class="quiz-tabs" id="funcTabs">
-        <button class="tab-btn active" data-cat="linear">Linear (20)</button>
-        <button class="tab-btn" data-cat="power">Power (20)</button>
-        <button class="tab-btn" data-cat="exp">aˣ (20)</button>
-        <button class="tab-btn" data-cat="log">logₐ x (20)</button>
+        <button class="tab-btn active" data-cat="linear">📏 Linear (20)</button>
+        <button class="tab-btn" data-cat="power">⚡ Power (20)</button>
+        <button class="tab-btn" data-cat="exp">🌱 aˣ (20)</button>
+        <button class="tab-btn" data-cat="log">📜 logₐ x (20)</button>
     </div>
     <div id="linear-panel" class="quiz-panel active-panel"></div>
     <div id="power-panel" class="quiz-panel"></div>
@@ -198,17 +235,17 @@
     </div>
 
     <div class="quiz-tabs" id="ruleTabs">
-        <button class="tab-btn active" data-cat="constMultiple">Constant Multiple (20)</button>
-        <button class="tab-btn" data-cat="sumDiff">Sum/Difference (20)</button>
-        <button class="tab-btn" data-cat="product">Product Rule (20)</button>
-        <button class="tab-btn" data-cat="quotient">Quotient Rule (20)</button>
+        <button class="tab-btn active" data-cat="constMultiple">🔢 Constant Multiple (20)</button>
+        <button class="tab-btn" data-cat="sumDiff">➕ Sum/Diff (20)</button>
+        <button class="tab-btn" data-cat="product">✖️ Product Rule (20)</button>
+        <button class="tab-btn" data-cat="quotient">➗ Quotient Rule (20)</button>
     </div>
     <div id="constMultiple-panel" class="quiz-panel active-panel"></div>
     <div id="sumDiff-panel" class="quiz-panel"></div>
     <div id="product-panel" class="quiz-panel"></div>
     <div id="quotient-panel" class="quiz-panel"></div>
 </div>
-<footer>20 questions per category. Use \(y'\). No chain rule. All exponents are standard LaTeX superscripts.</footer>
+<footer>20 questions per category. Use \(y'\). No chain rule. Click any answer option, then use the green CHECK button to grade, orange RESET to clear.</footer>
 
 <script>
     // ----- LINEAR: y = mx + b
@@ -233,7 +270,7 @@
         return qs;
     }
     
-    // ----- POWER: y = x^n  (varied exponents)
+    // ----- POWER: y = x^n
     function generatePowerQs() {
         let qs = [];
         let powerProblems = [
@@ -244,8 +281,7 @@
             { f: "x^{-1} = \\frac{1}{x}", d: "-x^{-2} = -\\frac{1}{x^{2}}" },
             { f: "x^{-2}", d: "-2x^{-3}" },
             { f: "x^{\\frac{1}{2}} = \\sqrt{x}", d: "\\frac{1}{2}x^{-\\frac{1}{2}} = \\frac{1}{2\\sqrt{x}}" },
-            { f: "x^{\\frac{3}{2}}", d: "\\frac{3}{2}x^{\\frac{1}{2}}" },
-            { f: "x^{\\frac{2}{3}}", d: "\\frac{2}{3}x^{-\\frac{1}{3}}" }
+            { f: "x^{\\frac{3}{2}}", d: "\\frac{3}{2}x^{\\frac{1}{2}}" }
         ];
         for (let i = 0; i < 20; i++) {
             let p = powerProblems[i % powerProblems.length];
@@ -272,8 +308,7 @@
             { f: "5^{x}", d: "5^{x} \\ln 5" },
             { f: "10^{x}", d: "10^{x} \\ln 10" },
             { f: "\\left(\\frac{1}{2}\\right)^{x}", d: "\\left(\\frac{1}{2}\\right)^{x} \\ln\\left(\\frac{1}{2}\\right)" },
-            { f: "4^{x}", d: "4^{x} \\ln 4" },
-            { f: "7^{x}", d: "7^{x} \\ln 7" }
+            { f: "4^{x}", d: "4^{x} \\ln 4" }
         ];
         for (let i = 0; i < 20; i++) {
             let p = expProblems[i % expProblems.length];
@@ -298,9 +333,7 @@
             { f: "\\log_{2} x", d: "\\frac{1}{x \\ln 2}" },
             { f: "\\log_{3} x", d: "\\frac{1}{x \\ln 3}" },
             { f: "\\log_{5} x", d: "\\frac{1}{x \\ln 5}" },
-            { f: "\\log_{10} x", d: "\\frac{1}{x \\ln 10}" },
-            { f: "\\log_{4} x", d: "\\frac{1}{x \\ln 4}" },
-            { f: "\\log_{7} x", d: "\\frac{1}{x \\ln 7}" }
+            { f: "\\log_{10} x", d: "\\frac{1}{x \\ln 10}" }
         ];
         for (let i = 0; i < 20; i++) {
             let p = logProblems[i % logProblems.length];
@@ -317,11 +350,12 @@
         return qs;
     }
 
-    // ----- CONSTANT MULTIPLE RULE
+    // ----- CONSTANT MULTIPLE
     function generateConstMultipleQs() {
         let qs = [];
         let funcs = [
-            { f: "x^{2}", d: "2x" }, { f: "e^{x}", d: "e^{x}" }, { f: "\\ln x", d: "\\frac{1}{x}" }, { f: "2x+1", d: "2" }
+            { f: "x^{2}", d: "2x" }, { f: "e^{x}", d: "e^{x}" }, 
+            { f: "\\ln x", d: "\\frac{1}{x}" }, { f: "2x+1", d: "2" }
         ];
         for (let i = 0; i < 20; i++) {
             let k = Math.floor(Math.random() * 5) + 1;
@@ -339,7 +373,7 @@
         return qs;
     }
     
-    // ----- SUM/DIFFERENCE RULE
+    // ----- SUM/DIFFERENCE
     function generateSumDiffQs() {
         let qs = [];
         let pairs = [
@@ -413,7 +447,7 @@
         return qs;
     }
 
-    // RENDER FUNCTION
+    // RENDER FUNCTION with custom buttons
     function buildQuizPanel(containerId, questions) {
         const container = document.getElementById(containerId);
         container.innerHTML = '';
@@ -444,8 +478,8 @@
             container.appendChild(qDiv);
         });
         let btnDiv = document.createElement('div'); btnDiv.className = 'submit-area';
-        let checkBtn = document.createElement('button'); checkBtn.innerText = '✅ Check Answers';
-        let resetBtn = document.createElement('button'); resetBtn.innerText = '🔄 Reset Quiz'; resetBtn.classList.add('reset-btn');
+        let checkBtn = document.createElement('button'); checkBtn.innerText = '✅ Check Answers'; checkBtn.className = 'check-btn';
+        let resetBtn = document.createElement('button'); resetBtn.innerText = '🔄 Reset Quiz'; resetBtn.className = 'reset-btn';
         btnDiv.appendChild(checkBtn); btnDiv.appendChild(resetBtn); container.appendChild(btnDiv);
         checkBtn.addEventListener('click', () => {
             let correctCount = 0;
