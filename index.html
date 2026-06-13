@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Derivative Mastery: a^x, log_a x, Power, Linear & Rules | 20 Q each</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            background: #f5f7fb;
+            margin: 0;
+            padding: 20px;
+            color: #1e2a3e;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .section-title {
+            font-size: 1.8rem;
+            margin: 40px 0 20px 0;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #1e3a8a;
+            color: #0f172a;
+        }
+        .theory-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            padding: 20px 24px;
+            flex: 1 1 200px;
+            border-left: 8px solid;
+        }
+        .card h3 { margin-top: 0; font-size: 1.3rem; }
+        .card .formula {
+            background: #f0f2f5;
+            border-radius: 16px;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.95rem;
+            margin: 12px 0;
+        }
+        .linear-card { border-left-color: #3b82f6; }
+        .power-card { border-left-color: #10b981; }
+        .exp-card { border-left-color: #f59e0b; }
+        .log-card { border-left-color: #ef4444; }
+        .rule-card { border-left-color: #8b5cf6; }
+
+        .quiz-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+        .tab-btn {
+            background: #eef2ff;
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #1e3a8a;
+            color: white;
+        }
+        .quiz-panel {
+            display: none;
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+        .quiz-panel.active-panel { display: block; }
+        .question {
+            background: #f8fafc;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            border: 1px solid #e2edff;
+        }
+        .question-text { font-size: 1.1rem; font-weight: 500; margin-bottom: 12px; }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 12px 0 8px;
+        }
+        .option {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 60px;
+            padding: 6px 16px;
+            cursor: pointer;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .option.selected {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        .feedback.correct { background: #dcfce7; color: #15803d; }
+        .feedback.wrong { background: #fee2e2; color: #b91c1c; }
+        .score-area {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 20px;
+            background: #eef2ff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+        .submit-area {
+            margin-top: 20px;
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        button {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background: #1e293b; }
+        .reset-btn { background: #475569; }
+        footer { text-align: center; margin-top: 40px; font-size: 0.8rem; color: #4b5563; }
+        .note {
+            background: #eef2ff;
+            border-radius: 20px;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📐 Derivatives: \(a^x\), \(\log_a x\), Power, Linear & Rules</h1>
+    <p>Master <strong>20 questions each</strong> for Linear, Power, Exponential \(a^x\), Logarithmic \(\log_a x\), plus Constant Multiple, Sum/Difference, Product Rule, and Quotient Rule. All derivatives use \(y'\) notation. No chain rule.</p>
+    
+    <div class="note">
+        <strong>Key formulas:</strong><br>
+        • Exponential \(y = a^x\): \(y' = a^x \ln a\) &nbsp;&nbsp; (special case \(e^x\): \(y' = e^x\))<br>
+        • Logarithmic \(y = \log_a x\): \(y' = \dfrac{1}{x \ln a}\) &nbsp;&nbsp; (natural log: \(y' = \frac{1}{x}\))<br>
+        • Power: \(y = x^n \Rightarrow y' = n x^{\,n-1}\) &nbsp;&nbsp; • Linear: \(y = mx + b \Rightarrow y' = m\)
+    </div>
+
+    <!-- FUNCTION TYPES SECTION -->
+    <div class="section-title">📊 Function Types (Basic Derivatives)</div>
+    <div class="theory-grid">
+        <div class="card linear-card"><h3>📈 Linear</h3><div class="formula">\(y = mx + b \;\Rightarrow\; y' = m\)</div></div>
+        <div class="card power-card"><h3>⚡ Power</h3><div class="formula">\(y = x^{n} \;\Rightarrow\; y' = n x^{\,n-1}\)</div></div>
+        <div class="card exp-card"><h3>🌱 Exponential \(a^x\)</h3><div class="formula">\(y = a^x \;\Rightarrow\; y' = a^x \ln a\)</div></div>
+        <div class="card log-card"><h3>📜 Logarithmic \(\log_a x\)</h3><div class="formula">\(y = \log_a x \;\Rightarrow\; y' = \frac{1}{x \ln a}\)</div></div>
+    </div>
+
+    <div class="quiz-tabs" id="funcTabs">
+        <button class="tab-btn active" data-cat="linear">Linear (20)</button>
+        <button class="tab-btn" data-cat="power">Power (20)</button>
+        <button class="tab-btn" data-cat="exp">aˣ (20)</button>
+        <button class="tab-btn" data-cat="log">logₐ x (20)</button>
+    </div>
+    <div id="linear-panel" class="quiz-panel active-panel"></div>
+    <div id="power-panel" class="quiz-panel"></div>
+    <div id="exp-panel" class="quiz-panel"></div>
+    <div id="log-panel" class="quiz-panel"></div>
+
+    <!-- RULES SECTION -->
+    <div class="section-title">📐 Differentiation Rules</div>
+    <div class="theory-grid">
+        <div class="card rule-card"><h3>🔢 Constant Multiple</h3><div class="formula">\([k f(x)]' = k f'(x)\)</div></div>
+        <div class="card rule-card"><h3>➕ Sum/Difference</h3><div class="formula">\([af \pm bg]' = af' \pm bg'\)</div></div>
+        <div class="card rule-card"><h3>✖️ Product Rule</h3><div class="formula">\((fg)' = f'g + fg'\)</div></div>
+        <div class="card rule-card"><h3>➗ Quotient Rule</h3><div class="formula">\(\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}\)</div></div>
+    </div>
+
+    <div class="quiz-tabs" id="ruleTabs">
+        <button class="tab-btn active" data-cat="constMultiple">Constant Multiple (20)</button>
+        <button class="tab-btn" data-cat="sumDiff">Sum/Difference (20)</button>
+        <button class="tab-btn" data-cat="product">Product Rule (20)</button>
+        <button class="tab-btn" data-cat="quotient">Quotient Rule (20)</button>
+    </div>
+    <div id="constMultiple-panel" class="quiz-panel active-panel"></div>
+    <div id="sumDiff-panel" class="quiz-panel"></div>
+    <div id="product-panel" class="quiz-panel"></div>
+    <div id="quotient-panel" class="quiz-panel"></div>
+</div>
+<footer>20 questions per category. Use \(y'\). No chain rule. All exponents are standard LaTeX superscripts.</footer>
+
+<script>
+    // ----- LINEAR: y = mx + b
+    function generateLinearQs() {
+        let qs = [];
+        for (let i = 0; i < 20; i++) {
+            let m = Math.floor(Math.random() * 9) - 4;
+            if (m === 0) m = 2;
+            let b = Math.floor(Math.random() * 11) - 5;
+            let sign = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+            let correct = m;
+            let opts = [correct, correct+1, correct-1, 0, b].slice(0,4);
+            while(opts.length < 4) opts.push(correct+2);
+            let optsSet = [...new Set(opts)].slice(0,4);
+            let correctIdx = optsSet.indexOf(correct);
+            if(correctIdx === -1) { optsSet[0]=correct; correctIdx=0; }
+            for(let s=optsSet.length-1; s>0; s--) { let r=Math.floor(Math.random()*(s+1)); [optsSet[s], optsSet[r]] = [optsSet[r], optsSet[s]]; }
+            let newCorr = optsSet.indexOf(correct);
+            let optStrs = optsSet.map(v => `\\( y' = ${v} \\)`);
+            qs.push({ text: `\\( y = ${m}x ${sign} \\). Find \\( y' \\).`, options: optStrs, correct: newCorr });
+        }
+        return qs;
+    }
+    
+    // ----- POWER: y = x^n  (varied exponents)
+    function generatePowerQs() {
+        let qs = [];
+        let powerProblems = [
+            { f: "x^{2}", d: "2x" },
+            { f: "x^{3}", d: "3x^{2}" },
+            { f: "x^{4}", d: "4x^{3}" },
+            { f: "x^{5}", d: "5x^{4}" },
+            { f: "x^{-1} = \\frac{1}{x}", d: "-x^{-2} = -\\frac{1}{x^{2}}" },
+            { f: "x^{-2}", d: "-2x^{-3}" },
+            { f: "x^{\\frac{1}{2}} = \\sqrt{x}", d: "\\frac{1}{2}x^{-\\frac{1}{2}} = \\frac{1}{2\\sqrt{x}}" },
+            { f: "x^{\\frac{3}{2}}", d: "\\frac{3}{2}x^{\\frac{1}{2}}" },
+            { f: "x^{\\frac{2}{3}}", d: "\\frac{2}{3}x^{-\\frac{1}{3}}" }
+        ];
+        for (let i = 0; i < 20; i++) {
+            let p = powerProblems[i % powerProblems.length];
+            let correct = `\\( y' = ${p.d} \\)`;
+            let wrongs = [`\\( y' = ${p.d.replace(/2/g,'3')} \\)`, `\\( y' = 1 \\)`, `\\( y' = ${p.f} \\)`];
+            let opts = [correct, ...wrongs];
+            let unique = [...new Set(opts)].slice(0,4);
+            if(!unique.includes(correct)) unique[0]=correct;
+            let corrIdx = unique.indexOf(correct);
+            for(let s=unique.length-1; s>0; s--) { let r=Math.floor(Math.random()*(s+1)); [unique[s], unique[r]] = [unique[r], unique[s]]; }
+            let newCorr = unique.indexOf(correct);
+            qs.push({ text: `\\( y = ${p.f} \\). Find \\( y' \\).`, options: unique, correct: newCorr });
+        }
+        return qs;
+    }
+    
+    // ----- EXPONENTIAL: y = a^x
+    function generateExpQs() {
+        let qs = [];
+        let expProblems = [
+            { f: "e^{x}", d: "e^{x}" },
+            { f: "2^{x}", d: "2^{x} \\ln 2" },
+            { f: "3^{x}", d: "3^{x} \\ln 3" },
+            { f: "5^{x}", d: "5^{x} \\ln 5" },
+            { f: "10^{x}", d: "10^{x} \\ln 10" },
+            { f: "\\left(\\frac{1}{2}\\right)^{x}", d: "\\left(\\frac{1}{2}\\right)^{x} \\ln\\left(\\frac{1}{2}\\right)" },
+            { f: "4^{x}", d: "4^{x} \\ln 4" },
+            { f: "7^{x}", d: "7^{x} \\ln 7" }
+        ];
+        for (let i = 0; i < 20; i++) {
+            let p = expProblems[i % expProblems.length];
+            let correct = `\\( y' = ${p.d} \\)`;
+            let wrongs = [`\\( y' = ${p.f} \\)`, `\\( y' = 1 \\)`, `\\( y' = ${p.d.replace(/\\ln/g,'')} \\)`];
+            let opts = [correct, ...wrongs];
+            let unique = [...new Set(opts)].slice(0,4);
+            if(!unique.includes(correct)) unique[0]=correct;
+            let corrIdx = unique.indexOf(correct);
+            for(let s=unique.length-1; s>0; s--) { let r=Math.floor(Math.random()*(s+1)); [unique[s], unique[r]] = [unique[r], unique[s]]; }
+            let newCorr = unique.indexOf(correct);
+            qs.push({ text: `\\( y = ${p.f} \\). Find \\( y' \\).`, options: unique, correct: newCorr });
+        }
+        return qs;
+    }
+    
+    // ----- LOGARITHMIC: y = log_a x
+    function generateLogQs() {
+        let qs = [];
+        let logProblems = [
+            { f: "\\ln x", d: "\\frac{1}{x}" },
+            { f: "\\log_{2} x", d: "\\frac{1}{x \\ln 2}" },
+            { f: "\\log_{3} x", d: "\\frac{1}{x \\ln 3}" },
+            { f: "\\log_{5} x", d: "\\frac{1}{x \\ln 5}" },
+            { f: "\\log_{10} x", d: "\\frac{1}{x \\ln 10}" },
+            { f: "\\log_{4} x", d: "\\frac{1}{x \\ln 4}" },
+            { f: "\\log_{7} x", d: "\\frac{1}{x \\ln 7}" }
+        ];
+        for (let i = 0; i < 20; i++) {
+            let p = logProblems[i % logProblems.length];
+            let correct = `\\( y' = ${p.d} \\)`;
+            let wrongs = [`\\( y' = \\frac{1}{x} \\)`, `\\( y' = \\frac{2}{x} \\)`, `\\( y' = 0 \\)`];
+            let opts = [correct, ...wrongs];
+            let unique = [...new Set(opts)].slice(0,4);
+            if(!unique.includes(correct)) unique[0]=correct;
+            let corrIdx = unique.indexOf(correct);
+            for(let s=unique.length-1; s>0; s--) { let r=Math.floor(Math.random()*(s+1)); [unique[s], unique[r]] = [unique[r], unique[s]]; }
+            let newCorr = unique.indexOf(correct);
+            qs.push({ text: `\\( y = ${p.f} \\). Compute \\( y' \\).`, options: unique, correct: newCorr });
+        }
+        return qs;
+    }
+
+    // ----- CONSTANT MULTIPLE RULE
+    function generateConstMultipleQs() {
+        let qs = [];
+        let funcs = [
+            { f: "x^{2}", d: "2x" }, { f: "e^{x}", d: "e^{x}" }, { f: "\\ln x", d: "\\frac{1}{x}" }, { f: "2x+1", d: "2" }
+        ];
+        for (let i = 0; i < 20; i++) {
+            let k = Math.floor(Math.random() * 5) + 1;
+            let f = funcs[i % funcs.length];
+            let correct = `\\( y' = ${k} \\cdot (${f.d}) \\)`;
+            let wrongs = [`\\( y' = ${k+1} \\cdot (${f.d}) \\)`, `\\( y' = ${f.d} \\)`, `\\( y' = ${k} \\cdot (${f.f}) \\)`];
+            let opts = [correct, ...wrongs];
+            let unique = [...new Set(opts)].slice(0,4);
+            if(!unique.includes(correct)) unique[0]=correct;
+            let corrIdx = unique.indexOf(correct);
+            for(let s=unique.length-1; s>0; s--) { let r=Math.floor(Math.random()*(s+1)); [unique[s], unique[r]] = [unique[r], unique[s]]; }
+            let newCorr = unique.indexOf(correct);
+            qs.push({ text: `\\( y = ${k} \\cdot (${f.f}) \\). Find \\( y' \\).`, options: unique, correct: newCorr });
+        }
+        return qs;
+    }
+    
+    // ----- SUM/DIFFERENCE RULE
+    function generateSumDiffQs() {
+        let qs = [];
+        let pairs = [
+            { f: "x^{2}", fd: "2x", g: "e^{x}", gd: "e^{x}" },
+            { f: "2x", fd: "2", g: "\\ln x", gd: "\\frac{1}{x}" },
+            { f: "3^{x}", fd: "3^{x}\\ln 3", g: "x^{3}", gd: "3x^{2}" }
+        ];
+        for (let i = 0; i < 20; i++) {
+            let a = Math.floor(Math.random() * 3) + 1;
+            let b = Math.floor(Math.random() * 3) + 1;
+            let p = pairs[i % pairs.length];
+            let sign = Math.random() > 0.5 ? '+' : '-';
+            let correct = `\\( y' = ${a} \\cdot (${p.fd}) ${sign} ${b} \\cdot (${p.gd}) \\)`;
+            let wrongs = [`\\( y' = ${p.fd} ${sign} ${p.gd} \\)`, `\\( y' = ${a+1} \\cdot (${p.fd}) ${sign} ${b} \\cdot (${p.gd}) \\)`, `\\( y' = 0 \\)`];
+            let opts = [correct, ...wrongs];
+            let unique = [...new Set(opts)].slice(0,4);
+            if(!unique.includes(correct)) unique[0]=correct;
+            let corrIdx = unique.indexOf(correct);
+            for(let s=unique.length-1; s>0; s--) { let r=Math.floor(Math.random()*(s+1)); [unique[s], unique[r]] = [unique[r], unique[s]]; }
+            let newCorr = unique.indexOf(correct);
+            qs.push({ text: `\\( y = ${a} \\cdot (${p.f}) ${sign} ${b} \\cdot (${p.g}) \\). Find \\( y' \\).`, options: unique, correct: newCorr });
+        }
+        return qs;
+    }
+    
+    // ----- PRODUCT RULE
+    function generateProductQs() {
+        let qs = [];
+        let pairs = [
+            { f: "x^{2}", fd: "2x", g: "e^{x}", gd: "e^{x}" },
+            { f: "x", fd: "1", g: "\\ln x", gd: "\\frac{1}{x}" },
+            { f: "2^{x}", fd: "2^{x}\\ln 2", g: "x^{3}", gd: "3x^{2}" }
+        ];
+        for (let i = 0; i < 20; i++) {
+            let p = pairs[i % pairs.length];
+            let correct = `\\( y' = (${p.fd}) \\cdot (${p.g}) + (${p.f}) \\cdot (${p.gd}) \\)`;
+            let wrongs = [`\\( y' = (${p.fd}) \\cdot (${p.gd}) \\)`, `\\( y' = (${p.fd}) + (${p.gd}) \\)`, `\\( y' = (${p.f}) \\cdot (${p.g}) \\)`];
+            let opts = [correct, ...wrongs];
+            let unique = [...new Set(opts)].slice(0,4);
+            if(!unique.includes(correct)) unique[0]=correct;
+            let corrIdx = unique.indexOf(correct);
+            for(let s=unique.length-1; s>0; s--) { let r=Math.floor(Math.random()*(s+1)); [unique[s], unique[r]] = [unique[r], unique[s]]; }
+            let newCorr = unique.indexOf(correct);
+            qs.push({ text: `\\( y = (${p.f}) \\cdot (${p.g}) \\). Apply product rule: \\( y' = ? \\)`, options: unique, correct: newCorr });
+        }
+        return qs;
+    }
+    
+    // ----- QUOTIENT RULE
+    function generateQuotientQs() {
+        let qs = [];
+        let pairs = [
+            { f: "x^{2}", fd: "2x", g: "e^{x}", gd: "e^{x}" },
+            { f: "\\ln x", fd: "\\frac{1}{x}", g: "x", gd: "1" },
+            { f: "e^{x}", fd: "e^{x}", g: "x^{2}", gd: "2x" }
+        ];
+        for (let i = 0; i < 20; i++) {
+            let p = pairs[i % pairs.length];
+            let numerator = `(${p.fd}) \\cdot (${p.g}) - (${p.f}) \\cdot (${p.gd})`;
+            let denominator = `(${p.g})^{2}`;
+            let correct = `\\( y' = \\frac{${numerator}}{${denominator}} \\)`;
+            let wrongs = [`\\( y' = \\frac{(${p.fd}) \\cdot (${p.g})}{${denominator}} \\)`, `\\( y' = \\frac{(${p.fd})}{(${p.gd})} \\)`, `\\( y' = \\frac{(${p.f})}{(${p.g})} \\)`];
+            let opts = [correct, ...wrongs];
+            let unique = [...new Set(opts)].slice(0,4);
+            if(!unique.includes(correct)) unique[0]=correct;
+            let corrIdx = unique.indexOf(correct);
+            for(let s=unique.length-1; s>0; s--) { let r=Math.floor(Math.random()*(s+1)); [unique[s], unique[r]] = [unique[r], unique[s]]; }
+            let newCorr = unique.indexOf(correct);
+            qs.push({ text: `\\( y = \\frac{${p.f}}{${p.g}} \\). Use quotient rule: \\( y' = ? \\)`, options: unique, correct: newCorr });
+        }
+        return qs;
+    }
+
+    // RENDER FUNCTION
+    function buildQuizPanel(containerId, questions) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        let scoreDiv = document.createElement('div');
+        scoreDiv.className = 'score-area';
+        scoreDiv.id = `${containerId}-score`;
+        scoreDiv.innerHTML = '📊 Score: 0 / 20';
+        container.appendChild(scoreDiv);
+        questions.forEach((q, idx) => {
+            let qDiv = document.createElement('div'); qDiv.className = 'question'; qDiv.dataset.qIndex = idx;
+            let textDiv = document.createElement('div'); textDiv.className = 'question-text';
+            textDiv.innerHTML = `<strong>${idx+1}.</strong> ${q.text}`;
+            qDiv.appendChild(textDiv);
+            let optsDiv = document.createElement('div'); optsDiv.className = 'options';
+            q.options.forEach((opt, optIdx) => {
+                let optSpan = document.createElement('div'); optSpan.className = 'option';
+                optSpan.innerHTML = opt; optSpan.dataset.optIdx = optIdx;
+                optSpan.addEventListener('click', () => {
+                    Array.from(optsDiv.children).forEach(c => c.classList.remove('selected'));
+                    optSpan.classList.add('selected');
+                    qDiv.dataset.selected = optIdx;
+                });
+                optsDiv.appendChild(optSpan);
+            });
+            qDiv.appendChild(optsDiv);
+            let fbDiv = document.createElement('div'); fbDiv.className = 'feedback'; fbDiv.id = `fb-${containerId}-${idx}`;
+            qDiv.appendChild(fbDiv);
+            container.appendChild(qDiv);
+        });
+        let btnDiv = document.createElement('div'); btnDiv.className = 'submit-area';
+        let checkBtn = document.createElement('button'); checkBtn.innerText = '✅ Check Answers';
+        let resetBtn = document.createElement('button'); resetBtn.innerText = '🔄 Reset Quiz'; resetBtn.classList.add('reset-btn');
+        btnDiv.appendChild(checkBtn); btnDiv.appendChild(resetBtn); container.appendChild(btnDiv);
+        checkBtn.addEventListener('click', () => {
+            let correctCount = 0;
+            questions.forEach((q, idx) => {
+                let qDiv = container.querySelector(`.question[data-q-index='${idx}']`);
+                let selected = qDiv.dataset.selected; let fbDiv = document.getElementById(`fb-${containerId}-${idx}`);
+                if(selected !== undefined && parseInt(selected) === q.correct) {
+                    correctCount++; fbDiv.innerHTML = '✓ Correct!'; fbDiv.className = 'feedback correct';
+                } else {
+                    fbDiv.innerHTML = `❌ Wrong. Correct: ${q.options[q.correct]}`; fbDiv.className = 'feedback wrong';
+                }
+            });
+            document.getElementById(`${containerId}-score`).innerHTML = `📊 Score: ${correctCount} / 20`;
+        });
+        resetBtn.addEventListener('click', () => {
+            questions.forEach((_, idx) => {
+                let qDiv = container.querySelector(`.question[data-q-index='${idx}']`);
+                delete qDiv.dataset.selected;
+                qDiv.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                document.getElementById(`fb-${containerId}-${idx}`).innerHTML = '';
+            });
+            document.getElementById(`${containerId}-score`).innerHTML = `📊 Score: 0 / 20`;
+        });
+    }
+
+    // Build all panels
+    buildQuizPanel('linear-panel', generateLinearQs());
+    buildQuizPanel('power-panel', generatePowerQs());
+    buildQuizPanel('exp-panel', generateExpQs());
+    buildQuizPanel('log-panel', generateLogQs());
+    buildQuizPanel('constMultiple-panel', generateConstMultipleQs());
+    buildQuizPanel('sumDiff-panel', generateSumDiffQs());
+    buildQuizPanel('product-panel', generateProductQs());
+    buildQuizPanel('quotient-panel', generateQuotientQs());
+
+    // Tab switching
+    const funcTabs = document.querySelectorAll('#funcTabs .tab-btn');
+    const funcPanels = { linear: 'linear-panel', power: 'power-panel', exp: 'exp-panel', log: 'log-panel' };
+    funcTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            Object.values(funcPanels).forEach(pid => document.getElementById(pid).classList.remove('active-panel'));
+            document.getElementById(funcPanels[btn.dataset.cat]).classList.add('active-panel');
+            funcTabs.forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            if(window.MathJax) MathJax.typesetPromise();
+        });
+    });
+    const ruleTabs = document.querySelectorAll('#ruleTabs .tab-btn');
+    const rulePanels = { constMultiple: 'constMultiple-panel', sumDiff: 'sumDiff-panel', product: 'product-panel', quotient: 'quotient-panel' };
+    ruleTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            Object.values(rulePanels).forEach(pid => document.getElementById(pid).classList.remove('active-panel'));
+            document.getElementById(rulePanels[btn.dataset.cat]).classList.add('active-panel');
+            ruleTabs.forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            if(window.MathJax) MathJax.typesetPromise();
+        });
+    });
+    if(window.MathJax) MathJax.typesetPromise();
+</script>
+</body>
+</html>
